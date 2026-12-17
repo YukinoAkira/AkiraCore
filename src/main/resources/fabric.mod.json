@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"id": "akiracore",
+	"version": "${version}",
+	"name": "AkiraCore",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "GPL-3.0-only",
+	"icon": "assets/akiracore/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "com.akira.core.AkiraCore",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "com.akira.core.client.AkiraCoreClient",
+				"adapter": "kotlin"
+			}
+		],
+		"fabric-datagen": [
+			{
+				"value": "com.akira.core.client.AkiraCoreDataGenerator",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		"akiracore.mixins.json",
+		{
+			"config": "akiracore.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.20.4",
+		"java": ">=17",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
