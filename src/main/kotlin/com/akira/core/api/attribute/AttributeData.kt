@@ -1,6 +1,7 @@
 package com.akira.core.api.attribute
 
 import com.akira.core.api.common.EnumMap
+import com.akira.core.api.common.put
 import com.akira.core.api.nbt.*
 import kotlinx.serialization.Serializable
 import net.minecraft.nbt.CompoundTag
@@ -31,12 +32,7 @@ data class AttributeData(
     val entries: Map<Operation, List<Double>> get() = map
 
     fun put(operation: Operation, amount: Double) {
-        map[operation]?.let {
-            it.add(amount)
-            return
-        }
-
-        map[operation] = mutableListOf(amount)
+        map.put(operation, amount, ::mutableListOf)
     }
 
     /**
