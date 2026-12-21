@@ -3,7 +3,8 @@
 	"package": "com.akira.core.client.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"client": [
-		"ItemTooltipMixin"
+		"ItemTooltipMixin",
+		"PotionTooltipMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
