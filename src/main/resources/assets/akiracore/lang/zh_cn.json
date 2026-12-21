@@ -1,0 +1,5 @@
+{
+  "attribute.deepseekmmo.tooltip.addition": "%s: %s",
+  "attribute.deepseekmmo.tooltip.multiply_base": "基础%s: %s",
+  "attribute.deepseekmmo.tooltip.multiply_total": "总%s: %s"
+}
