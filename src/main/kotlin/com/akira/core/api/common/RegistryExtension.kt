@@ -13,7 +13,7 @@ val <T : Any> Registry<T>.identifier: ResourceLocation get() = this.key().locati
  * - 不存在则返回 null
  */
 fun <T : Any> Registry<T>.get(id: String): T? {
-    return this.get(ResourceLocation.tryParse(id))
+    return ResourceLocation.tryParse(id)?.let(this::get)
 }
 
 /**
@@ -32,7 +32,7 @@ fun <T : Any> Registry<T>.require(id: ResourceLocation): T {
  * @throws IllegalArgumentException
  */
 fun <T : Any> Registry<T>.require(id: String): T {
-    return this.require(ResourceLocation.tryParse(id) ?: illegalArg("Invalid resource location: $id"))
+    return this.require(ResourceLocation(id))
 }
 
 /**
