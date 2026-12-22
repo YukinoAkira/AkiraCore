@@ -1,9 +1,7 @@
 package com.akira.core.api.attribute
 
-import com.akira.core.api.common.stringKeyOf
 import com.akira.core.config.ModConfigs
 import net.minecraft.ChatFormatting
-import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.ai.attributes.Attribute
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation
@@ -32,10 +30,9 @@ class AttributeValueDisplay(
     val color: ChatFormatting
 
     init {
-        val config = ModConfigs.PERCENT_ATTRIBUTE
         val threshold = if (operation != Operation.MULTIPLY_TOTAL) 0 else 1
 
-        scaleFactor = config[BuiltInRegistries.ATTRIBUTE.stringKeyOf(attribute)]
+        scaleFactor = ModConfigs.PERCENT_ATTRIBUTE[attribute]
         color = if (amount >= threshold) ChatFormatting.GREEN else ChatFormatting.RED
     }
 
