@@ -11,13 +11,18 @@ import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.modules.SerializersModuleBuilder
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.ai.attributes.Attribute
+import net.minecraft.world.item.enchantment.Enchantment
 import kotlin.reflect.KClass
 
 /**
  * 提供游戏常用类的序列化器
  */
 object ConfigSerializers {
+    private typealias Encode<T> = (T) -> String
+    private typealias Decode<T> = (String) -> T
+
     /**
      * 所有已注册的序列化器
      * - 内容会自注册
@@ -28,17 +33,22 @@ object ConfigSerializers {
 
     init {
         register(Attribute::class, BuiltInRegistries.ATTRIBUTE)
+        register(Enchantment::class, BuiltInRegistries.ENCHANTMENT)
+        register(ResourceLocation::class, ResourceLocation::toString, ::ResourceLocation)
+    }
+
+    private fun <T : Any> register(type: KClass<T>, registry: Registry<T>) {
+        register(type, registry::stringKeyOf, registry::require)
+    }
+
+    private fun <T : Any> register(type: KClass<T>, encode: Encode<T>, decode: Decode<T>) {
+        build(type.java.name, encode, decode).let { entries.add(Entry(type, it)) }
     }
 
     /**
-     * 注册针对游戏注册表元素的序列化器
+     * 根据编码和解码方式构建序列化器
      */
-    private fun <T : Any> register(type: KClass<T>, registry: Registry<T>) {
-        val serializer = build(type.java.name, registry::stringKeyOf, registry::require)
-        entries.add(Entry(type, serializer))
-    }
-
-    private fun <T> build(name: String, encode: (T) -> String, decode: (String) -> T): KSerializer<T> {
+    private fun <T> build(name: String, encode: Encode<T>, decode: Decode<T>): KSerializer<T> {
         return object : KSerializer<T> {
             override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor(name, STRING)
 
