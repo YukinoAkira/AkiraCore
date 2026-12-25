@@ -1,7 +1,9 @@
 package com.akira.core.api.config
 
+import com.akira.core.api.common.mobTypeOf
 import com.akira.core.api.common.require
 import com.akira.core.api.common.stringKeyOf
+import com.akira.core.api.common.toKeyString
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.descriptors.PrimitiveKind.STRING
 import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
@@ -12,6 +14,7 @@ import kotlinx.serialization.modules.SerializersModuleBuilder
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.entity.MobType
 import net.minecraft.world.entity.ai.attributes.Attribute
 import net.minecraft.world.item.enchantment.Enchantment
 import kotlin.reflect.KClass
@@ -35,6 +38,7 @@ object ConfigSerializers {
         register(Attribute::class, BuiltInRegistries.ATTRIBUTE)
         register(Enchantment::class, BuiltInRegistries.ENCHANTMENT)
         register(ResourceLocation::class, ResourceLocation::toString, ::ResourceLocation)
+        register(MobType::class, MobType::toKeyString, ::mobTypeOf)
     }
 
     private fun <T : Any> register(type: KClass<T>, registry: Registry<T>) {
