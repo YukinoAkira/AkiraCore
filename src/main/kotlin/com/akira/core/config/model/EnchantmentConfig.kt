@@ -17,10 +17,28 @@ data class EnchantmentConfig(
     val attribute: @Contextual Attribute,
     val base: Double,
     val operation: Operation,
+
+    /**
+     * 是否始终启用
+     * - 只要有附魔，就应用属性修饰符
+     * - 会直接加入物品的修饰符清单
+     * - 为 `true` 时，无视其他条件
+     */
     @SerialName("always_enabled") val alwaysEnabled: Boolean = false,
+
+    /**
+     * 匹配的伤害类型标签
+     */
     @SerialName("damage_type_tags") val damageTypeTags: List<@Contextual ResourceLocation> = emptyList(),
+
+    /**
+     * 匹配的生物类型
+     */
     @SerialName("mob_types") val mobTypes: List<@Contextual MobType> = emptyList()
 ) {
+    /**
+     * 根据上下文推断是否条件匹配
+     */
     fun matches(
         mobType: MobType? = null,
         damageSource: DamageSource? = null
@@ -36,10 +54,6 @@ data class EnchantmentConfig(
         }
 
         return false
-    }
-
-    fun amountFor(level: Int): Double {
-        return level * this.base
     }
 
     companion object {
