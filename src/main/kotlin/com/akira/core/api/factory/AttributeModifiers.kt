@@ -7,6 +7,11 @@ import net.minecraft.world.entity.EquipmentSlot
 import net.minecraft.world.entity.ai.attributes.AttributeModifier
 import net.minecraft.world.item.enchantment.Enchantment
 
+/**
+ * 属性修饰符工厂
+ * - 统一属性修饰符的构建
+ * - 根据用途分类
+ */
 object AttributeModifiers {
     fun enchantment(
         enchantment: Enchantment,
