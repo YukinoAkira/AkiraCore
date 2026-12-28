@@ -1,4 +1,4 @@
-package com.akira.core.api.common
+package com.akira.core.api.factory
 
 import java.util.*
 import java.util.concurrent.ThreadLocalRandom
