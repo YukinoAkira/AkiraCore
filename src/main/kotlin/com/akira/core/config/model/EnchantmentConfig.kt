@@ -24,7 +24,7 @@ data class EnchantmentConfig(
      * - 会直接加入物品的修饰符清单
      * - 为 `true` 时，无视其他条件
      */
-    @SerialName("always_enabled") val alwaysEnabled: Boolean = false,
+    @SerialName("always_enables") val alwaysEnables: Boolean = false,
 
     /**
      * 匹配的伤害类型标签
@@ -43,7 +43,7 @@ data class EnchantmentConfig(
         mobType: MobType? = null,
         damageSource: DamageSource? = null
     ): Boolean {
-        if (this.alwaysEnabled) return true
+        if (this.alwaysEnables) return true
         if (mobType in this.mobTypes) return true
 
         damageSource?.let {
@@ -62,7 +62,7 @@ data class EnchantmentConfig(
             base: Double,
             operation: Operation = Operation.ADDITION
         ): EnchantmentConfig {
-            return EnchantmentConfig(attribute, base, operation, alwaysEnabled = true)
+            return EnchantmentConfig(attribute, base, operation, alwaysEnables = true)
         }
 
         fun mobTyped(
